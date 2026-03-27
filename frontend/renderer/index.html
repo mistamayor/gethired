@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GetHired</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header id="header">
+    <div class="header-left">
+      <h1>GetHired</h1>
+      <span id="status-dot" class="dot disconnected"></span>
+    </div>
+    <div class="header-right">
+      <span id="provider-badge" class="badge badge-claude">Claude</span>
+      <button id="start-stop-btn" class="btn btn-start">Start</button>
+    </div>
+  </header>
+
+  <!-- Session Config Panel -->
+  <section id="config-panel">
+    <button id="config-toggle" class="config-toggle">Session Config <span id="config-arrow">&#9660;</span></button>
+    <div id="config-body" class="config-body open">
+      <textarea id="cv-input" placeholder="Paste your CV here..." rows="4"></textarea>
+      <textarea id="jd-input" placeholder="Paste job description here..." rows="4"></textarea>
+      <input type="text" id="company-input" placeholder="Company name" />
+      <input type="text" id="role-input" placeholder="Role title" />
+      <div class="form-row">
+        <label>AI Provider</label>
+        <select id="provider-select">
+          <option value="claude">Claude (Anthropic)</option>
+          <option value="gemini">Gemini (Google)</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Tone</label>
+        <div class="radio-group">
+          <label><input type="radio" name="tone" value="professional" checked /> Professional</label>
+          <label><input type="radio" name="tone" value="conversational" /> Conversational</label>
+          <label><input type="radio" name="tone" value="concise" /> Concise</label>
+        </div>
+      </div>
+      <button id="save-btn" class="btn btn-save">Save Session</button>
+      <span id="save-status" class="save-status"></span>
+    </div>
+  </section>
+
+  <!-- Live Transcript -->
+  <section id="transcript-panel">
+    <h2>Live Transcript</h2>
+    <div id="transcript-list" class="transcript-list"></div>
+  </section>
+
+  <!-- Answer Panel -->
+  <section id="answer-panel">
+    <div class="answer-header">
+      <h2 id="answer-label">Suggested Answer</h2>
+      <button id="copy-btn" class="btn btn-copy" style="display:none;">Copy</button>
+    </div>
+    <div id="answer-text" class="answer-text"></div>
+    <div id="previous-answers" class="previous-answers">
+      <details>
+        <summary>Previous Answers</summary>
+        <div id="prev-answers-list"></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- Status Bar -->
+  <footer id="status-bar">
+    <span id="state-text">Idle</span>
+    <span id="device-text"></span>
+    <span id="provider-text"></span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

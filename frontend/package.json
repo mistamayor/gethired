@@ -1,0 +1,12 @@
+{
+  "name": "gethired",
+  "version": "1.0.0",
+  "description": "Real-time AI interview co-pilot",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "electron": "^28.0.0"
+  }
+}

@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+websockets
+sounddevice
+numpy
+deepgram-sdk>=3.0.0
+anthropic
+google-generativeai
+python-dotenv
+pydantic
